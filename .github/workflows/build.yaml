@@ -27,9 +27,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           bazel build //:for_all_platforms
-          mv bazel-out/darwin_arm64-opt/bin/external/libarchive\~/tar/bsdtar tar_darwin_arm64
-          mv bazel-out/darwin_amd64-opt/bin/external/libarchive\~/tar/bsdtar tar_darwin_amd64
+          # mv bazel-out/darwin_arm64-opt/bin/external/libarchive\~/tar/bsdtar tar_darwin_arm64
+          # mv bazel-out/darwin_amd64-opt/bin/external/libarchive\~/tar/bsdtar tar_darwin_amd64
           mv bazel-out/linux_arm64_musl-opt/bin/external/libarchive\~/tar/bsdtar tar_linux_arm64
+          mv bazel-out/linux_riscv64_musl_zig-opt/bin/external/libarchive\~/tar/bsdtar tar_linux_riscv64
           mv bazel-bin/external/libarchive\~/tar/bsdtar tar_linux_amd64
       - uses: actions/attest-build-provenance@v2
         with:
@@ -40,10 +41,11 @@ jobs:
           name: linux
           retention-days: 1
           path: |
-            tar_darwin_arm64
-            tar_darwin_amd64
+            # tar_darwin_arm64
+            # tar_darwin_amd64
             tar_linux_arm64
             tar_linux_amd64
+            tar_linux_riscv64
   build_windows:
     name: windows
     runs-on: windows-2022
